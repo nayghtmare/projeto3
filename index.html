@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeto Restaurante — Navbar Fixa</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+
+  <!-- Google Fonts: sem serifa, sóbrio -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Ícones -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Paleta e Tipografia customizadas -->
+  <style>
+    :root{
+      /* Paleta Terra & Brass */
+      --bg: #100F0E;
+      --surface: #171513;
+      --surface-2: #1e1c19;
+      --text: #8a7761;           /* marfim quente */
+      --muted:#CFC7BC;           /* bege suave */
+      --ring: rgba(210,107,49,.35);
+      --radius: 14px;
+    }
+
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at -20% -20%, rgba(197,164,109,.08), transparent 60%),
+        radial-gradient(800px 500px at 120% 120%, rgba(91,191,155,.08), transparent 60%),
+        var(--bg);
+      line-height:1.6;
+      /* Compensa a altura da navbar fixa (ajuste conforme necessário) */
+      padding-top: 80px;
+    }
+
+    /* ---------- Tipografia ---------- */
+    h1,h2,h3,h4,h5{color:var(--text); font-weight:700; letter-spacing:.2px}
+    .section-title{font-weight:700; letter-spacing:.2px}
+    .text-colored{color:var(--primary)!important}
+
+    /* ---------- Acessibilidade ---------- */
+    a, .nav-link{transition:.2s ease}
+    :focus-visible{outline:none; box-shadow:0 0 0 .25rem var(--ring)}
+
+    /* ---------- Navbar (fixa) ---------- */
+    /* Use .fixed-top no header para fixar */
+    #cabecalho.navbar{background: rgba(16,15,14,.6); backdrop-filter: blur(8px); border-bottom:1px solid rgba(197,164,109,.25)}
+    .navbar-brand{font-weight:800; color:var(--text)!important; letter-spacing:.4px}
+    .navbar .nav-link{color:var(--muted)}
+    .navbar .nav-link:hover{color:var(--text)}
+    .navbar .nav-pills .nav-link.active{
+      background:linear-gradient(135deg, var(--primary-700), var(--primary));
+      color:#1a120e;
+    }
+
+    /* Garante ícone do toggler visível em fundo escuro */
+    .navbar-dark .navbar-toggler{border-color: rgba(255,255,255,.25)}
+
+    /* ---------- Botões ---------- */
+    .btn-primary{
+      --bs-btn-bg: var(--primary);
+      --bs-btn-border-color: var(--primary);
+      --bs-btn-hover-bg: var(--primary-700);
+      --bs-btn-hover-border-color: var(--primary-700);
+      --bs-btn-color:#1a120e;
+      border-radius: var(--radius);
+    }
+    .btn-outline-brass{border:1px solid var(--brass); color:var(--text); border-radius:var(--radius)}
+    .btn-outline-brass:hover{background:rgba(197,164,109,.12); color:var(--text)}
+
+    /* ---------- Pills do cardápio ---------- */
+    .nav-cardapio .nav-link{border-radius:12px; color:var(--muted)}
+    .nav-cardapio .nav-link.active{color:#1a120e; font-weight:800; background:linear-gradient(135deg, var(--primary-700), var(--primary))}
+
+    /* ---------- Imagens / Cards ---------- */
+    .rounded{border-radius:var(--radius)!important}
+    .shadow-soft{box-shadow:0 1rem 2rem rgba(0,0,0,.25)}
+
+    /* ---------- Formulário ---------- */
+    .form-label{color:var(--muted)}
+    .form-control{
+      background:var(--surface-2); color:var(--text); border:1px solid rgba(197,164,109,.25);
+      border-radius:12px; padding:.75rem .9rem;
+    }
+    .form-control:focus{border-color:var(--primary); box-shadow:0 0 0 .25rem var(--ring); background:var(--surface-2); color:var(--text)}
+
+    /* ---------- Carousel ---------- */
+    .carousel-indicators [data-bs-target]{background-color:var(--brass)}
+    .carousel-control-next-icon, .carousel-control-prev-icon{filter: drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+
+    /* ---------- Seções ---------- */
+    section{scroll-margin-top:90px}
+    #eventos, #cardapio, #fale-conosco{background: linear-gradient(180deg, transparent, rgba(255,255,255,.02))}
+
+    /* ---------- Rodapé ---------- */
+    footer{color:var(--muted)}
+  </style>
+
+  <!-- CSS adicional do projeto, se houver -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAVBAR FIXA: use fixed-top + tema escuro para ícone do toggler -->
+  <header id="cabecalho" class="navbar navbar-expand-lg navbar-dark fixed-top p-3">
+    <div class="container">
+      <h1 class="navbar-brand m-0 section-title">Nayghtmare's Dinner</h1>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-navegacao" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <nav class="navbar-collapse collapse justify-content-end" id="menu-navegacao">
+        <ul class="nav nav-pills d-block d-md-flex">
+          <li class="nav-item fw-bold"><a href="#sobre-o-restaurante" class="nav-link"><i class="bi bi-house-door me-1"></i>Sobre o restaurante</a></li>
+          <li class="nav-item fw-bold"><a href="#eventos" class="nav-link"><i class="bi bi-calendar-check me-1"></i>Eventos</a></li>
+          <li class="nav-item fw-bold"><a href="#cardapio" class="nav-link"><i class="bi bi-card-text me-1"></i>Nosso cardápio</a></li>
+          <li class="nav-item fw-bold"><a href="#fale-conosco" class="nav-link"><i class="bi bi-chat-left-text me-1"></i>Fale conosco</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div data-bs-spy="scroll" data-bs-target="#cabecalho" data-bs-smooth-scroll="true">
+    <section id="sobre-o-restaurante">
+      <div class="carousel slide" data-bs-ride="carousel" id="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active" data-bs-interval="3000">
+            <img src="./images/slides/slide1.png" class="w-100" alt="Foto espaço interno do restaurante">
+          </div>
+          <div class="carousel-item" data-bs-interval="3000">
+            <img src="./images/slides/slide2.png" class="w-100" alt="Duas taças de vinho">
+          </div>
+          <div class="carousel-item" data-bs-interval="3000">
+            <img src="./images/slides/slide3.png" class="w-100" alt="Uma mesa com comida">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carousel" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#carousel" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#carousel" data-bs-slide-to="2"></button>
+        </div>
+      </div>
+
+      <div class="pt-5 pb-5">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-5">
+              <img src="./images/restaurante.jpg" class="d-block w-100 rounded shadow-soft" alt="Foto espaço interno restaurante">
+            </div>
+            <div class="col-md-7 mt-3 mt-md-0">
+              <h2 class="section-title">Sobre o restaurante</span></h2>
+              <p>No coração de Curitiba, o Nayghtmare's Dinner combina sabores únicos, ambiente acolhedor e atendimento impecável para proporcionar uma experiência gastronômica inesquecível. Nosso cardápio é cuidadosamente elaborado com ingredientes frescos e selecionados, valorizando a qualidade e o sabor em cada prato.</p>
+              <p>Seja para um almoço especial, um jantar romântico ou um encontro com amigos, aqui você encontra o equilíbrio perfeito entre boa comida, boa companhia e um ambiente encantador. Venha se deliciar com nossas receitas exclusivas, harmonizadas com uma carta de bebidas selecionada para realçar cada sabor.</p>
+
+              <h2 class="section-title">Sobre o espaço</span></h3>
+              <p>Um espaço pensado para você:</p>
+              <ul>
+                <li>Ambiente acolhedor, iluminação suave e música ambiente.</li>
+                <li>Áreas internas climatizadas e espaço externo agradável.</li>
+                <li>Perfeito para jantares a dois, família e eventos especiais.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="eventos" class="pt-5 pb-5">
+      <div class="container">
+        <div class="row">
+          <h3 class="section-title text-center">Para todas as ocasiões</span></h3>
+        </div>
+        <div class="row mt-4">
+          <div class="col-md-4">
+            <img src="images/eventos/aniversario.jpg" alt="" class="d-block w-100 rounded mb-2 shadow-soft">
+            <h3 class="section-title text-colored"><i class="bi bi-calendar-heart-fill fs-4"></i> Aniversários</h3>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi, dicta. Saepe et maiores, excepturi unde expedita ratione natus laboriosam voluptate asperiores dignissimos suscipit.</p>
+          </div>
+          <div class="col-md-4">
+            <img src="images/eventos/casamento.jpg" alt="" class="d-block w-100 rounded mb-2 shadow-soft">
+            <h3 class="section-title text-colored fs-4"><i class="bi bi-arrow-through-heart-fill"></i> Recepção para casamentos</h3>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi, dicta. Saepe et maiores, excepturi unde expedita ratione natus laboriosam voluptate asperiores dignissimos suscipit.</p>
+          </div>
+          <div class="col-md-4">
+            <img src="images/eventos/confraternizacoes.jpg" alt="" class="d-block w-100 rounded mb-2 shadow-soft">
+            <h3 class="section-title text-colored fs-4"><i class="bi bi-people-fill"></i> Confraternizações</h3>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi, dicta. Saepe et maiores, excepturi unde expedita ratione natus laboriosam voluptate asperiores dignissimos suscipit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardapio" class="pt-5 pb-5">
+      <div class="container">
+        <div class="row">
+          <h2 class="section-title text-center mb-5">Nosso <span class="text-colored">cardápio</span></h2>
+        </div>
+        <div class="row">
+          <aside class="col-md-2">
+            <nav class="nav nav-pills flex-column nav-cardapio">
+              <button type="button" data-bs-toggle="tab" data-bs-target="#bebidas-sem-alcool" class="fw-bold text-start nav-link text-colored active">Bebidas não alcoólicas</button>
+              <button type="button" data-bs-toggle="tab" data-bs-target="#bebidas-alcoolicas" class="fw-bold text-start nav-link text-colored">Bebidas alcoólicas</button>
+              <button type="button" data-bs-toggle="tab" data-bs-target="#entradas" class="fw-bold text-start nav-link text-colored">Entradas</button>
+              <button type="button" data-bs-toggle="tab" data-bs-target="#pratos-principais" class="fw-bold text-start nav-link text-colored">Pratos principais</button>
+              <button type="button" data-bs-toggle="tab" data-bs-target="#sobremesas" class="fw-bold text-start nav-link text-colored">Sobremesas</button>
+            </nav>
+          </aside>
+
+          <div class="col-md-10">
+            <div class="tab-content">
+              <div class="tab-pane active" id="bebidas-sem-alcool">
+                <div class="row">
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/coca-cola.jpg" alt="Coca-Cola">
+                    <h5 class="fw-bold mt-2">Coca-cola</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/coca-cola.jpg" alt="">
+                    <h5 class="fw-bold mt-2">Coca-cola</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/coca-cola.jpg" alt="">
+                    <h5 class="fw-bold mt-2">Coca-cola</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/coca-cola.jpg" alt="">
+                    <h5 class="fw-bold mt-2">Coca-cola</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/suco.jpg" alt="Suco">
+                    <h5 class="fw-bold mt-2">Suco de laranja</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/suco.jpg" alt="Suco">
+                    <h5 class="fw-bold mt-2">Suco de laranja</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/suco.jpg" alt="Suco">
+                    <h5 class="fw-bold mt-2">Suco de laranja</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/suco.jpg" alt="Suco">
+                    <h5 class="fw-bold mt-2">Suco de laranja</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-pane" id="bebidas-alcoolicas">
+                <div class="row">
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/cerveja.jpg" alt="Cerveja">
+                    <h5 class="fw-bold mt-2">Cerveja</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/cerveja.jpg" alt="Cerveja">
+                    <h5 class="fw-bold mt-2">Cerveja</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/cerveja.jpg" alt="Cerveja">
+                    <h5 class="fw-bold mt-2">Cerveja</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/cerveja.jpg" alt="Cerveja">
+                    <h5 class="fw-bold mt-2">Cerveja</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/vinho.jpg" alt="Vinho">
+                    <h5 class="fw-bold mt-2">Vinho</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/vinho.jpg" alt="Vinho">
+                    <h5 class="fw-bold mt-2">Vinho</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/vinho.jpg" alt="Vinho">
+                    <h5 class="fw-bold mt-2">Vinho</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/bebidas/vinho.jpg" alt="Vinho">
+                    <h5 class="fw-bold mt-2">Vinho</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-pane" id="entradas">
+                <div class="row">
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/entradas/entrada.jpg" alt="Nome da entrada">
+                    <h5 class="fw-bold mt-2">Entrada</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/entradas/entrada.jpg" alt="Nome da entrada">
+                    <h5 class="fw-bold mt-2">Entrada</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/entradas/entrada.jpg" alt="Nome da entrada">
+                    <h5 class="fw-bold mt-2">Entrada</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/entradas/entrada.jpg" alt="Nome da entrada">
+                    <h5 class="fw-bold mt-2">Entrada</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-pane" id="pratos-principais">
+                <div class="row">
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/pratos/pizza.jpg" alt="Pizza">
+                    <h5 class="fw-bold mt-2">Entrada</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/pratos/pizza.jpg" alt="Pizza">
+                    <h5 class="fw-bold mt-2">Entrada</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/pratos/pizza.jpg" alt="Pizza">
+                    <h5 class="fw-bold mt-2">Entrada</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/pratos/pizza.jpg" alt="Pizza">
+                    <h5 class="fw-bold mt-2">Entrada</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/pratos/salmao.jpg" alt="salmão">
+                    <h5 class="fw-bold mt-2">Prato principal</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/pratos/salmao.jpg" alt="salmão">
+                    <h5 class="fw-bold mt-2">Prato principal</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/pratos/salmao.jpg" alt="salmão">
+                    <h5 class="fw-bold mt-2">Prato principal</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/pratos/salmao.jpg" alt="salmão">
+                    <h5 class="fw-bold mt-2">Prato principal</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-pane" id="sobremesas">
+                <div class="row">
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/sobremesas/bolo.jpg" alt="Bolo de chocolate">
+                    <h5 class="fw-bold mt-2">Banoffe</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/sobremesas/bolo.jpg" alt="Bolo de chocolate">
+                    <h5 class="fw-bold mt-2">Banoffe</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/sobremesas/cupcake.jpg" alt="cupcake">
+                    <h5 class="fw-bold mt-2">Cestinha de morango</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                  <div class="col-md-3">
+                    <img class="d-block w-100 rounded shadow-soft" src="images/cardapio/sobremesas/cupcake.jpg" alt="cupcake">
+                    <h5 class="fw-bold mt-2">Cestinha de morango</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FALE CONOSCO -->
+    <section id="fale-conosco" class="pt-5 pb-5">
+      <div class="container">
+        <h3 class="section-title text-center">Fale conosco</h3>
+
+        <div class="row g-4 align-items-start mt-2">
+          <div class="col-12 col-lg-7">
+            <form id="form-contato" novalidate>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="nome" class="form-label fw-bold text-colored">Seu nome</label>
+                  <input type="text" name="nome" id="nome" class="form-control" placeholder="Ex.: Maria da Silva" autocomplete="name" required>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label for="email" class="form-label fw-bold text-colored">Seu e-mail</label>
+                  <input type="email" name="email" id="email" class="form-control" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label for="telefone" class="form-label fw-bold text-colored">Seu telefone</label>
+                  <input type="tel" name="telefone" id="telefone" class="form-control" placeholder="(41) 99999-9999" autocomplete="tel-national" required>
+                </div>
+                <div class="col-12">
+                  <label for="mensagem" class="form-label fw-bold text-colored">Sua mensagem</label>
+                  <textarea id="mensagem" name="mensagem" class="form-control" rows="4" placeholder="Como podemos ajudar?" required></textarea>
+                </div>
+                <div class="col-12 d-grid d-md-inline">
+                  <button type="submit" class="btn btn-primary fw-bold px-4">Enviar</button>
+                </div>
+              </div>
+            </form>
+            <div id="alerta" class="alert alert-danger d-none mt-3" role="alert"></div>
+            <div id="success" class="alert alert-success d-none mt-3" role="alert"></div>
+          </div>
+          <div class="col-12 col-lg-5">
+            <div class="mb-4">
+              <h3 class="section-title fs-4 text-colored"><i class="bi bi-hand-thumbs-up-fill"></i> Redes sociais</h3>
+              <ul class="social-links list-inline m-0">
+                <li><a href="#" class="list-inline-item"><i class="bi bi-facebook"></i></a></li>
+                <li><a href="#" class="list-inline-item"><i class="bi bi-instagram"></i></a></li>
+                <li><a href="#" class="list-inline-item"><i class="bi bi-whatsapp"></i></a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="section-title fs-4 text-colored"><i class="bi bi-cursor-fill"></i> Endereço</h3>
+              <p>Exercício bootstrap nº3</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts: jQuery → plugins → Bootstrap bundle → smooth-scroll → main.js -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/jquery.mask.min.js"></script>
+  <script src="js/jquery.validate.min.js"></script>
+  <script src="js/messages_pt_BR.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/cferdinandi/smooth-scroll@15.0.0/dist/smooth-scroll.polyfills.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
